@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Privacy policy and data deletion instructions for the Budget Allot Android app, published by Comedy Rotten.">
+    <meta name="color-scheme" content="light dark">
+    <meta name="referrer" content="no-referrer">
+    <title>Budget Allot - Privacy Policy</title>
+    <style>
+      :root { color-scheme: light dark; font-family: system-ui, sans-serif; line-height: 1.65; }
+      body { margin: 0; background: #fff; color: #17212b; }
+      main { max-width: 48rem; margin: auto; padding: 1.5rem; }
+      h1, h2, h3 { line-height: 1.25; }
+      h2 { margin-top: 2rem; }
+      a { color: #0756a3; overflow-wrap: anywhere; }
+      a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+      li { margin-block: 0.6rem; }
+      .summary { border-left: 4px solid #0756a3; padding: 0.5rem 1rem; background: #eef5fc; }
+      footer { border-top: 1px solid #8896a5; margin-top: 2rem; padding-top: 1rem; }
+      @media (prefers-color-scheme: dark) {
+        body { background: #141a22; color: #e6edf3; }
+        a { color: #8ac5ff; }
+        .summary { background: #1c2a3a; border-color: #8ac5ff; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Budget Allot Privacy Policy</h1>
+        <p>Effective date: <time datetime="2026-12-02">December 2, 2026</time></p>
+        <p>
+          This policy applies to the Budget Allot Android app (package <code>com.rjsonnenberg.budgetallot</code>), published by Comedy Rotten ("we", "us", or "our"), and this policy website.
+          For privacy questions or requests, contact <a href="mailto:comedyrotten@gmail.com">comedyrotten@gmail.com</a>.
+        </p>
+        <nav aria-label="Privacy policy sections">
+          <a href="#data">Data we handle</a> |
+          <a href="#sharing">Services and sharing</a> |
+          <a href="#delete-your-data">Delete your data</a> |
+          <a href="#contact">Contact</a>
+        </nav>
+      </header>
+
+      <section class="summary" aria-label="Summary">
+        <p>
+          Budget Allot calculates budgets on your phone.
+          If you connect SimpleFIN Bridge, the app downloads your financial records directly from that service, including during background syncing.
+          We do not operate a Budget Allot server that receives your financial records, and we do not sell your personal or sensitive data.
+          You can try the app with made-up demo data without connecting a bank.
+        </p>
+      </section>
+
+      <section id="data">
+        <h2>1. Data the app accesses and stores</h2>
+        <ul>
+          <li>
+            <strong>Connection credentials:</strong> you paste a SimpleFIN setup token into the app.
+            The app exchanges it with the HTTPS service identified by the token for a private access URL containing credentials.
+            The app keeps that access URL using Android secure storage backed by Android Keystore.
+            Budget Allot does not ask you to enter your bank sign-in password in the app.
+          </li>
+          <li>
+            <strong>Financial records:</strong> the app downloads account identifiers and names, institution or connection names, currencies, balances and balance dates, and transaction identifiers, dates, amounts, descriptions or payees, and pending status.
+            These downloads can include every account made available through your SimpleFIN token, not just accounts selected for your budget.
+          </li>
+          <li>
+            <strong>Budget information:</strong> the app stores the budget amounts, dates, selected accounts, plans and plan names, account nicknames and visibility choices, and pending-transaction settings you choose.
+            It uses account and transaction descriptions to identify income and transfers and calculate spending.
+          </li>
+          <li>
+            <strong>App settings and sync status:</strong> the app stores theme and demo preferences, sync attempt and success times, and the most recent sync error or service message.
+            It may write operational warnings to device logs; it does not include an automatic analytics or crash-report upload service.
+          </li>
+        </ul>
+        <p>
+          Financial records and budgets are stored in the app's local SQLite database.
+          That database is not separately encrypted by Budget Allot; it relies on Android's app isolation and device protections.
+          The secure-storage protection for the access URL does not mean that all app data is encrypted by the app.
+          Android app backup is disabled in the app configuration.
+        </p>
+        <p>
+          Budget Allot does not access your contacts, camera, microphone, SMS, call history, photos, or device location for its budgeting features.
+          It does not use advertising identifiers, advertising SDKs, behavioral advertising, or cross-app tracking.
+        </p>
+      </section>
+
+      <section>
+        <h2>2. How the app uses data, including in the background</h2>
+        <p>
+          The app uses your records and settings to display accounts, charges, balances, remaining budgets, plans, and spending history.
+          After you agree to connect SimpleFIN, it refreshes financial data when you use the app and periodically in the background, including when the app is closed or not in use.
+          Background syncing is requested about every two hours; Android decides when it actually runs.
+          Syncing pauses while demo mode is enabled, but enabling demo mode does not delete real data or revoke your connection.
+        </p>
+        <p>
+          If you place the home-screen widget, Budget Allot provides budget amounts, remaining spending, timing, and sync status to Android's widget and launcher system for display.
+          Anyone who can see your home screen may see those amounts.
+          Remove the widget if you do not want that information visible there.
+        </p>
+        <p>
+          If you allow notifications, the app schedules local reminders about new budget periods.
+          Reminders may appear on your lock screen according to Android settings.
+          These reminders do not require a remote push-notification service or push token.
+          You can disable notifications in Android settings without disconnecting your bank.
+        </p>
+      </section>
+
+      <section id="sharing">
+        <h2>3. Network requests, services, and sharing</h2>
+        <p>
+          <strong>SimpleFIN Bridge:</strong> the app sends token-claim requests, access credentials, and account-data requests with a requested transaction date range directly to your SimpleFIN service over HTTPS.
+          The service receives your IP address and ordinary connection metadata, such as request time and HTTP client information.
+          Budget Allot does not upload your local budgets, plan names, account nicknames, or downloaded transaction database to SimpleFIN or to us.
+          Reading data from SimpleFIN does not move money or authorize payments.
+        </p>
+        <p>
+          SimpleFIN Bridge is operated by One Part Rain, LLC, doing business as SimpleFIN.
+          Its service connects to financial institutions through providers such as MX; SimpleFIN also identifies Stripe for its billing and Postmark for its service email.
+          These are SimpleFIN's services, not payment, bank-login, or email SDKs embedded in Budget Allot.
+          Your use of SimpleFIN, its providers, and your financial institutions is subject to their own terms and privacy practices.
+          See the <a href="https://beta-bridge.simplefin.org/info/privacy">SimpleFIN Bridge privacy policy</a> for its data handling, provider links, and deletion rules.
+        </p>
+        <p>
+          <strong>Android and your launcher:</strong> the app uses Android services for secure storage, background scheduling, local notifications, and widget display.
+          Your device and launcher providers' own privacy settings and policies also apply.
+        </p>
+        <p>
+          <strong>Support:</strong> if you email us, we receive the email address, message, and any attachments you choose to send.
+          We use them to respond to support or privacy requests.
+          Our email provider, Google/Gmail, processes those messages to deliver and store the correspondence.
+          Do not send bank passwords, setup tokens, private access URLs, or unredacted financial records.
+        </p>
+        <p>
+          <strong>This website and external links:</strong> this policy page is hosted on GitHub Pages.
+          GitHub receives ordinary web-request information, including visitors' IP addresses, to serve and protect the site.
+          This page has no advertising, analytics scripts, forms, cookies set by our code, or third-party fonts.
+          See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.
+          Opening SimpleFIN or other external links uses your browser and the destination's privacy practices.
+        </p>
+        <p>
+          We do not sell, rent, or share your personal or sensitive data with advertisers or data brokers.
+          We may disclose information actually held by us, such as support correspondence, when legally required or necessary to protect users and address fraud or security incidents.
+          We cannot disclose financial records stored only on your phone because we do not receive them.
+        </p>
+      </section>
+
+      <section id="delete-your-data">
+        <h2>4. Retention and deleting your data</h2>
+        <p>
+          Financial history, budgets, and plans remain on your phone until you erase app data or uninstall the app; the app does not automatically expire all older records.
+          Hiding an account or excluding it from a budget does not delete its records.
+          Demo data is stored separately and does not replace your real bank data.
+        </p>
+        <ol>
+          <li>
+            In Budget Allot, open <strong>Settings</strong>.
+            If <strong>Demo data</strong> is enabled, turn it off first.
+          </li>
+          <li>
+            Choose <strong>Disconnect and erase data</strong> and confirm <strong>Erase</strong>.
+            This removes the locally saved SimpleFIN access URL, downloaded account and transaction records, budget periods, plans, and sync status.
+            It cancels the budget reminder and requests a widget refresh.
+            General app preferences, such as the theme, remain.
+          </li>
+          <li>
+            To remove all local app data and preferences, use Android <strong>Settings &gt; Apps &gt; Budget Allot &gt; Storage &gt; Clear storage</strong>, or uninstall Budget Allot.
+            Android labels can vary by device.
+            These actions remove local app data but are not a guarantee of forensic erasure from the device's storage.
+          </li>
+          <li>
+            Separately, revoke Budget Allot's access token in <a href="https://beta-bridge.simplefin.org/">SimpleFIN Bridge</a>.
+            Local deletion does not revoke the token on SimpleFIN's servers, delete your SimpleFIN account or your bank accounts, cancel a SimpleFIN subscription, or erase data held by SimpleFIN, its providers, or your financial institutions.
+            Use those services' account, connection-deletion, and support controls for their data.
+          </li>
+        </ol>
+        <p>
+          Budget Allot does not create a separate developer-hosted user account.
+          We cannot remotely erase records held only on your device.
+          To request deletion of support correspondence or other personal information you have sent to us, email <a href="mailto:comedyrotten@gmail.com?subject=Budget%20Allot%20privacy%20request">comedyrotten@gmail.com</a> with the subject "Budget Allot privacy request".
+          No Budget Allot installation or account is required to send that request.
+        </p>
+        <p>
+          We keep support correspondence only as long as needed to resolve the request and meet applicable legal or security obligations, then delete it.
+          If retention is legally necessary when you request deletion, we will explain what must be kept and why.
+          SimpleFIN, its providers, GitHub, and email providers control their own retention periods under their policies.
+        </p>
+      </section>
+
+      <section>
+        <h2>5. Security, choices, and privacy rights</h2>
+        <p>
+          The app requires HTTPS for SimpleFIN setup and access URLs and uses secure storage for the saved access credentials.
+          No device, network, or storage system is completely secure.
+          Protect your device with a screen lock, keep Android updated, and treat SimpleFIN tokens and access URLs as secrets.
+        </p>
+        <p>
+          You can use demo mode without a bank connection, edit local budgets and nicknames in the app, disconnect and erase local financial data, remove widgets, and control notifications through Android.
+          Depending on your location, you may have rights to access, correct, delete, or restrict processing of personal information, or to complain to a data protection authority.
+          Contact us to exercise rights concerning information we hold; contact the relevant service for information it holds.
+          We do not receive a remote copy of your local financial database.
+        </p>
+        <p>
+          External services may process requests and correspondence in the United States or other countries whose privacy laws differ from those where you live.
+          Their own policies describe their international processing and safeguards.
+        </p>
+      </section>
+
+      <section>
+        <h2>6. Younger users</h2>
+        <p>
+          Budget Allot is not directed to children under 13.
+          Teenagers should use only accounts they are authorized to access and meet their bank's and SimpleFIN's age and permission requirements.
+          Applicable local law may impose additional requirements.
+          We do not knowingly collect children's personal information through support.
+          If you believe a child has sent us personal information, contact us so we can address it and delete it where required.
+        </p>
+      </section>
+
+      <section>
+        <h2>7. Changes to this policy</h2>
+        <p>
+          We will update this page and its effective date when our practices change.
+          If an app change requires a new disclosure or consent, we will provide it in the app before the new processing begins.
+        </p>
+      </section>
+
+      <footer id="contact">
+        <h2>Contact Comedy Rotten</h2>
+        <p>
+          For Budget Allot privacy questions, support, or deletion requests:
+          <a href="mailto:comedyrotten@gmail.com">comedyrotten@gmail.com</a>.
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>
